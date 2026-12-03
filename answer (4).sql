@@ -1,0 +1,40 @@
+-- Week 8 Assignment: MySQL backups with mysqldump
+-- Note: mysqldump is run in the system terminal, not inside the MySQL client,
+-- so the commands are written as comments in this file.
+
+-- =====================================================
+-- Question 1: Complete backup of the sales database
+-- =====================================================
+-- Command:
+--   mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation:
+--   mysqldump       : MySQL utility that exports a database as SQL statements
+--   -u root         : connect as the MySQL user root
+--   -p              : prompt for the password (it is not typed in the command)
+--   sales           : the database to back up
+--   > sales_backup.sql : save the output to the file sales_backup.sql
+--
+-- The file holds the CREATE TABLE statements (structure) and the INSERT
+-- statements (data), so the database can be rebuilt by running the file.
+--
+-- Why regular backups matter:
+--   They protect against data loss from hardware failure, human error,
+--   corruption, cyberattacks and failed updates. A recent backup lets you
+--   restore the database quickly and also lets you roll back after a risky change.
+
+-- =====================================================
+-- Question 2: Backup of all databases
+-- =====================================================
+-- Command:
+--   mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation:
+--   --all-databases : export every database on the server, including sales
+--   -u root -p      : connect as root and prompt for the password
+--   > all_databases_backup.sql : save the output to that file
+--
+-- Why back up all databases before a server migration:
+--   Migration can fail or lose data. A full backup keeps every database,
+--   table, and record safe, so nothing is missed on the new server and the
+--   old state can be restored if the migration goes wrong.
